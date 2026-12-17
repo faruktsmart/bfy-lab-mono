@@ -1,6 +1,13 @@
 {
   "name": "api",
   "private": true,
-  "scripts": { "start": "node server.js", "test": "node -e \"console.log('api ok')\"" },
-  "dependencies": { "pg": "8.13.1" }
+  "scripts": {
+    "start": "node server.js",
+    "test": "node -e \"console.log('api ok')\""
+  },
+  "dependencies": {
+    "pg": "8.13.1",
+    "@fyio/buildfyio-sdk": "0.6.0",
+    "ws": "8.18.0"
+  }
 }
