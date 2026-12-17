@@ -15,7 +15,7 @@ http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
     if (url.pathname.endsWith('/health')) return res.end(JSON.stringify({ ok: true, app: 'api', version: 'api v1' }));
-    if (url.pathname.endsWith('/db')) {
+    if (url.pathname.endsWith('/db')) { await init();
       if (!process.env.DATABASE_URL) return res.end(JSON.stringify({ db: 'no DATABASE_URL' }));
       const note = url.searchParams.get('note');
       if (note) await db('insert into visits(note) values($1)', [note]);
