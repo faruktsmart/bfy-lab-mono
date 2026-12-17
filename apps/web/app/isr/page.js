@@ -1,0 +1,4 @@
+export const revalidate = 30;
+export default async function Isr() {
+  return (<main><h1>ISR</h1><p id="generated">Generated at {new Date().toISOString()}</p></main>);
+}

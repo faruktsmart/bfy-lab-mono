@@ -1,0 +1,6 @@
+{
+  "name": "api",
+  "private": true,
+  "scripts": { "start": "node server.js", "test": "node -e \"console.log('api ok')\"" },
+  "dependencies": { "pg": "8.13.1" }
+}

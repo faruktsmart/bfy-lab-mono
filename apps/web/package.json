@@ -1,0 +1,6 @@
+{
+  "name": "web",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start -p ${PORT:-3000}", "test": "node -e \"console.log('web ok')\"" },
+  "dependencies": { "next": "15.1.6", "react": "19.0.0", "react-dom": "19.0.0" }
+}

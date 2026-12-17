@@ -1,0 +1,31 @@
+version: 1
+on:
+  push:
+    branches: ["**"]
+  pull_request: true
+jobs:
+  web:
+    timeout: 20m
+    steps:
+      - name: Install web
+        run: cd apps/web && npm install --no-audit --no-fund
+      - name: Build web
+        run: cd apps/web && npm run build
+      - name: Test web
+        run: cd apps/web && npm test
+  api:
+    timeout: 10m
+    steps:
+      - name: Install api
+        run: cd apps/api && npm install --no-audit --no-fund
+      - name: Test api
+        run: cd apps/api && npm test
+      - name: Submodule and LFS present
+        run: |
+          test -f vendor/hello/README && echo "submodule ok"
+          head -c 20 assets/big.bin | od -c | head -1
+          size=$(stat -c %s assets/big.bin); echo "big.bin size $size"; test "$size" -gt 1000000
+    artifacts:
+      - path: apps/api/package.json
+        when: always
+        retention: 1d

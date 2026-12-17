@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    { "source": "/old-path", "destination": "/isr", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/api-proxy/:path*", "destination": "https://bfy-lab-mono-api.buildfyio.com/:path*" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "X-Lab-Header", "value": "from-buildfy-json" } ] }
+  ],
+  "cache": [
+    { "source": "/lab.png", "maxAge": 3600 }
+  ]
+}
