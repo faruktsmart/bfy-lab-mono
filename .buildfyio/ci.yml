@@ -6,24 +6,25 @@ on:
 jobs:
   web:
     timeout: 20m
+    env:
+      TURBO_TELEMETRY_DISABLED: "1"
     steps:
-      - name: Install web
-        run: cd apps/web && npm install --no-audit --no-fund
-      - name: Build web
-        run: cd apps/web && npm run build
+      - name: Install (workspace root)
+        run: npm ci --no-audit --no-fund
+      - name: Build web with turbo
+        run: npx turbo run build --filter=web
       - name: Test web
-        run: cd apps/web && npm test
+        run: npm test -w web
   api:
     timeout: 10m
     steps:
-      - name: Install api
-        run: cd apps/api && npm install --no-audit --no-fund
+      - name: Install (workspace root)
+        run: npm ci --no-audit --no-fund
       - name: Test api
-        run: cd apps/api && npm test
+        run: npm test -w api
       - name: Submodule and LFS present
         run: |
           test -f vendor/hello/README && echo "submodule ok"
-          head -c 20 assets/big.bin | od -c | head -1
           size=$(stat -c %s assets/big.bin); echo "big.bin size $size"; test "$size" -gt 1000000
     artifacts:
       - path: apps/api/package.json
